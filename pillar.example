@@ -28,46 +28,48 @@ firewalld:
 
   default_zone: public
 
-  services:
-    sshcustom:
-      short: sshcustom
-      description: >-
-        SSH on port 3232 and 5252. Secure Shell (SSH) is a protocol for logging
-        into and executing commands on remote machines. It provides secure
-        encrypted communications. If you plan on accessing your machine
-        remotely via SSH over a firewalled interface, enable this option. You
-        need the openssh-server package installed for this option to be useful.
-      ports:
-        tcp:
-          - 3232
-          - 5252
-      modules:
-        - some_module_to_load
-      protocols:
-        - igmp
-      source_ports:
-        tcp:
-          - 21
-      destinations:
-        ipv4:
-          - 224.0.0.251
-          - 224.0.0.252
-        ipv6:
-          - ff02::fb
-          - ff02::fc
 
-    zabbixcustom:
-      short: Zabbixcustom
-      description: "zabbix custom rule"
-      ports:
-        tcp:
-          - "10051"
-    salt-minion:
-      short: salt-minion
-      description: "salt-minion"
-      ports:
-        tcp:
-          - "8000"
+  lookup:
+    services:
+      sshcustom:
+        short: sshcustom
+        description: >-
+          SSH on port 3232 and 5252. Secure Shell (SSH) is a protocol for logging
+          into and executing commands on remote machines. It provides secure
+          encrypted communications. If you plan on accessing your machine
+          remotely via SSH over a firewalled interface, enable this option. You
+          need the openssh-server package installed for this option to be useful.
+        ports:
+          tcp:
+            - 3232
+            - 5252
+        modules:
+          - some_module_to_load
+        protocols:
+          - igmp
+        source_ports:
+          tcp:
+            - 21
+        destinations:
+          ipv4:
+            - 224.0.0.251
+            - 224.0.0.252
+          ipv6:
+            - ff02::fb
+            - ff02::fc
+
+      zabbixcustom:
+        short: Zabbixcustom
+        description: "zabbix custom rule"
+        ports:
+          tcp:
+            - "10051"
+      salt-minion:
+        short: salt-minion
+        description: "salt-minion"
+        ports:
+          tcp:
+            - "8000"
 
   ipsets:
     fail2ban-ssh:
