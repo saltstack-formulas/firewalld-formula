@@ -23,7 +23,7 @@ directory_firewalld_services:
 # This defines a service configuration, see firewalld.service (5) man page.
 # You usually don't need this, you can simply add ports to zone.
 
-{% for k, v in salt['pillar.get']('firewalld:services', {}).items() %}
+{% for k, v in firewalld.services.items() %}
 {% set s_name = v.name|default(k) %}
 
 /etc/firewalld/services/{{ s_name }}.xml:
